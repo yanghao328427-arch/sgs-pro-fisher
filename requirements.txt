@@ -1,0 +1,10 @@
+av==12.3.0
+numpy==2.2.4
+opencv-python==4.11.0.86
+adbutils==1.2.15
+oclock==1.4.2
+PyYAML==6.0.2
+pillow==11.1.0
+pywebview==6.2.1
+pythonnet>=3.0,<3.2
+clr-loader>=0.3

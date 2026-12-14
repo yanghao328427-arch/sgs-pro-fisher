@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>三国杀钓鱼 Pro · 雷电14增强版</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c2.5-4 6-6.2 10-6.2 4.6 0 8 3.2 8 6.2s-3.4 6.2-8 6.2c-4 0-7.5-2.2-10-6.2z"/><path d="M3 12l3.2-4.4M3 12l3.2 4.4"/><circle cx="17" cy="11" r="1.1" class="fill"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z" class="fill"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" class="fill"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+    <symbol id="i-load" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 8 12 3 17 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><svg><use href="#i-fish"/></svg></div>
+      <div class="brand-text">
+        <div class="brand-name">三国杀钓鱼 Pro</div>
+        <div class="brand-sub"><span id="version">V2.2.2 · 雷电14增强版</span></div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="dashboard"><svg class="ic"><use href="#i-grid"/></svg><span>仪表盘</span></button>
+      <button class="nav-item" data-page="settings"><svg class="ic"><use href="#i-sliders"/></svg><span>设置</span><i class="nav-dot hidden" id="unsavedDot"></i></button>
+      <button class="nav-item" data-page="manual"><svg class="ic"><use href="#i-book"/></svg><span>使用说明</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="conn" id="conn"><span class="dot" id="connDot"></span><span id="connText">未连接</span></div>
+      <div class="sub" id="resText">尚未连接模拟器</div>
+      <button class="btn ghost sm" id="btnLaunchLd" style="margin-top:8px;width:100%;justify-content:center" title="一键启动本机雷电模拟器14"><svg class="ic"><use href="#i-play"/></svg>启动雷电14</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 仪表盘 -->
+    <section class="page active" id="page-dashboard">
+      <div class="dash">
+        <div class="dash-left">
+          <div class="card preview-card">
+            <div class="card-head">
+              <div class="card-title"><svg class="ic"><use href="#i-camera"/></svg>实时画面</div>
+              <div class="badges">
+                <button class="btn ghost sm" id="btnPickCoord" title="开启后点击下方实时画面即可拾取并复制相对坐标 [x, y]">🎯 画面取点</button>
+                <span class="badge hidden" id="backendBadge"></span>
+                <span class="badge" id="fpsBadge">— fps</span>
+                <span class="badge" id="resBadge">—</span>
+              </div>
+            </div>
+            <div class="preview" id="preview">
+              <img id="previewImg" alt="">
+              <div class="preview-empty" id="previewEmpty">
+                <svg class="ic big"><use href="#i-camera"/></svg>
+                <div>点击「测试连接」或「开始钓鱼」后显示模拟器画面</div>
+                <div class="sub">测试连接只采集画面，不会点击游戏</div>
+              </div>
+              <div class="preview-tags" id="previewTags"></div>
+            </div>
+          </div>
+
+          <div class="card log-card">
+            <div class="card-head">
+              <div class="card-title"><svg class="ic"><use href="#i-terminal"/></svg>运行日志</div>
+              <div class="tools">
+                <label class="check"><input type="checkbox" id="autoScroll" checked><span>自动滚动</span></label>
+                <button class="btn ghost sm" id="btnDiag" title="导出当前原始帧与日志用于排查识别问题"><svg class="ic"><use href="#i-camera"/></svg>导出诊断</button>
+                <button class="btn ghost sm" id="btnCopyLog" title="复制全部日志"><svg class="ic"><use href="#i-copy"/></svg>复制</button>
+                <button class="btn ghost sm" id="btnClearLog" title="清空显示"><svg class="ic"><use href="#i-trash"/></svg>清空</button>
+              </div>
+            </div>
+            <div class="log" id="log"></div>
+          </div>
+        </div>
+
+        <div class="dash-right">
+          <div class="card gauge-card">
+            <div class="card-head">
+              <div class="card-title"><svg class="ic"><use href="#i-activity"/></svg>鱼线张力</div>
+              <span class="badge" id="calibBadge">模型未标定</span>
+            </div>
+            <div class="gauge-wrap">
+              <svg class="gauge" viewBox="0 0 260 154" aria-label="张力">
+                <path class="zone zone-calm"   d="M 30 140 A 100 100 0 0 1 144.8 41.1"/>
+                <path class="zone zone-work"   d="M 146.5 41.4 A 100 100 0 0 1 226.6 114.2"/>
+                <path class="zone zone-danger" d="M 227.1 115.9 A 100 100 0 0 1 230 140"/>
+                <path class="track" d="M 30 140 A 100 100 0 0 1 230 140"/>
+                <path class="fill" id="gaugeFill" d="M 30 140 A 100 100 0 0 1 230 140"/>
+                <g class="tick tick-ceiling" id="tickCeiling"><line x1="130" y1="30" x2="130" y2="46"/></g>
+                <g class="tick tick-burst" id="tickBurst"><line x1="130" y1="30" x2="130" y2="46"/></g>
+                <g class="tick tick-danger" transform="rotate(81 130 140)"><line x1="130" y1="30" x2="130" y2="46"/></g>
+                <g id="needle" class="needle"><polygon class="needle-body" points="127,140 130,50 133,140"/></g>
+                <circle class="hub-ring" cx="130" cy="140" r="8.5"/>
+                <circle class="hub" cx="130" cy="140" r="4"/>
+              </svg>
+              <div class="gauge-value"><span id="tensionValue">0.00</span><span class="unit">张力</span></div>
+            </div>
+            <div class="legend">
+              <span class="lg"><i class="sw ceiling"></i>上限 <b id="markerCeiling">—</b></span>
+              <span class="lg"><i class="sw burst"></i>爆发点 <b id="markerBurst">—</b></span>
+              <span class="lg"><i class="sw danger"></i>断线 0.95</span>
+            </div>
+            <div class="gauge-foot">
+              <div class="kv"><span class="k">预测张力</span><span class="v" id="predValue">—</span></div>
+              <div class="kv"><span class="k">本竿点击</span><span class="v" id="clickValue">—</span></div>
+              <div class="kv"><span class="k">点击间隔</span><span class="v" id="rateValue">—</span></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">爆发进度</span>
+              <div class="bar"><div class="bar-fill burst" id="burstBar"></div></div>
+              <span class="bar-value" id="burstValue">0%</span>
+            </div>
+          </div>
+
+          <div class="chips">
+            <div class="chip"><span class="chip-k">本轮竿数</span><span class="chip-v" id="statCasts">0</span></div>
+            <div class="chip ok"><span class="chip-k">上鱼</span><span class="chip-v" id="statCaught">0</span></div>
+            <div class="chip bad"><span class="chip-k">断线</span><span class="chip-v" id="statBroke">0</span></div>
+            <div class="chip warn"><span class="chip-k">脱钩</span><span class="chip-v" id="statMissed">0</span></div>
+            <div class="chip warn"><span class="chip-k">结算未知</span><span class="chip-v" id="statUnknown">—</span></div>
+            <div class="chip "><span class="chip-k">预测红心</span><span class="chip-v" id="statPredicted">—</span></div>
+            <div class="chip ok"><span class="chip-k">实测红心率</span><span class="chip-v" id="statLanding">—</span></div>
+            <div class="chip "><span class="chip-k">上鱼/小时</span><span class="chip-v" id="statHourly">—</span></div>
+            <div class="chip accent"><span class="chip-k">张力上限</span><span class="chip-v" id="statCeiling">—</span></div>
+            <div class="chip"><span class="chip-k">单次增益</span><span class="chip-v" id="statG">—</span></div>
+            <div class="chip"><span class="chip-k">衰减</span><span class="chip-v" id="statD">—</span></div>
+            <div class="chip"><span class="chip-k">延迟</span><span class="chip-v" id="statL">—</span></div>
+          </div>
+
+          <div class="card stepper-card">
+            <div class="card-head">
+              <div class="card-title" id="phaseTitle">未开始</div>
+              <span class="sub" id="phaseTime"></span>
+            </div>
+            <div class="stepper" id="stepper"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <div>
+          <h1>设置</h1>
+          <div class="sub" id="configPath"></div>
+        </div>
+        <div class="tools">
+          <button class="btn ghost" id="btnReset"><svg class="ic"><use href="#i-reset"/></svg>恢复默认</button>
+          <button class="btn ghost" id="btnLoad"><svg class="ic"><use href="#i-load"/></svg>读取配置</button>
+          <button class="btn ghost" id="btnOpenDir"><svg class="ic"><use href="#i-folder"/></svg>打开位置</button>
+          <button class="btn primary" id="btnSave"><svg class="ic"><use href="#i-save"/></svg>保存配置</button>
+        </div>
+      </div>
+      <div id="settingsForm" class="settings"></div>
+    </section>
+
+    <!-- 使用说明 -->
+    <section class="page" id="page-manual">
+      <div class="page-head"><div><h1>使用说明</h1><div class="sub" id="manualSub"></div></div></div>
+      <div id="manualBody" class="manual"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="actionbar">
+  <div class="actionbar-left">
+    <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">就绪</span></span>
+    <span class="sub" id="statusMessage"></span>
+  </div>
+  <div class="actionbar-right">
+    <button class="btn ghost" id="btnTest" title="连接模拟器并采集画面，不点击游戏"><svg class="ic"><use href="#i-link"/></svg>测试连接</button>
+    <button class="btn danger hidden" id="btnStop"><svg class="ic"><use href="#i-stop"/></svg><span id="btnStopText">停止</span></button>
+    <button class="btn primary lg" id="btnStart"><svg class="ic"><use href="#i-play"/></svg>开始钓鱼</button>
+    <button class="btn ghost icon-only" id="btnQuit" title="退出程序"><svg class="ic"><use href="#i-power"/></svg></button>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts"></div>
+<div class="modal-mask hidden" id="modal">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" id="modalCancel">取消</button>
+      <button class="btn primary" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
